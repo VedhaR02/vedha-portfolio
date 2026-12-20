@@ -1,0 +1,649 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Achievements | Vedha</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #F8F6FF;
+            color: #28243A;
+        }
+
+        .achv-page {
+            padding: 35px 9% 60px;
+        }
+
+        /* TOP NAVIGATION */
+
+        .achv-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 55px;
+        }
+
+        .achv-logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: #28243A;
+            text-decoration: none;
+        }
+
+        .achv-logo span {
+            color: #7828E8;
+        }
+
+        .achv-back {
+            text-decoration: none;
+            color: #7828E8;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 11px 20px;
+            border: 1px solid #DCC8FF;
+            border-radius: 25px;
+            transition: 0.3s;
+        }
+
+        .achv-back:hover {
+            background: #7828E8;
+            color: white;
+        }
+
+        /* PAGE INTRO */
+
+        .achv-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 45px;
+        }
+
+        .achv-label {
+            color: #7828E8;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .achv-header h1 {
+            font-size: clamp(32px, 5vw, 45px);
+            margin: 10px 0;
+        }
+
+        .achv-header h1 span {
+            color: #7828E8;
+        }
+
+        .achv-header p {
+            color: #716B80;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* SUMMARY CARDS */
+
+        .achv-summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 55px;
+        }
+
+        .achv-stat {
+            background: white;
+            padding: 22px 15px;
+            text-align: center;
+            border: 1px solid #EEE5FF;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(78, 22, 143, 0.06);
+        }
+
+        .achv-stat strong {
+            display: block;
+            color: #7828E8;
+            font-size: 28px;
+        }
+
+        .achv-stat span {
+            color: #716B80;
+            font-size: 12px;
+        }
+
+        /* CATEGORY NAVIGATION */
+
+        .achv-subtitle {
+            font-size: 23px;
+            margin-bottom: 20px;
+        }
+
+        .achv-category-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 65px;
+        }
+
+        .achv-category {
+            display: block;
+            text-decoration: none;
+            background: white;
+            padding: 24px;
+            border: 1px solid #EEE5FF;
+            border-radius: 18px;
+            transition: 0.3s;
+        }
+
+        .achv-category:hover {
+            transform: translateY(-5px);
+            border-color: #B58AFF;
+            box-shadow: 0 12px 28px rgba(120, 40, 232, 0.10);
+        }
+
+        .achv-category .category-icon {
+            font-size: 27px;
+        }
+
+        .achv-category h3 {
+            font-size: 16px;
+            margin: 12px 0 5px;
+            color: #28243A;
+        }
+
+        .achv-category p {
+            color: #716B80;
+            font-size: 12px;
+            margin: 0 0 12px;
+        }
+
+        .achv-category span:last-child {
+            color: #7828E8;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* CERTIFICATE SECTIONS */
+
+        .achv-section {
+            margin: 65px 0;
+            scroll-margin-top: 30px;
+        }
+
+        .achv-section-heading {
+            margin-bottom: 25px;
+            padding-left: 18px;
+            border-left: 4px solid #7828E8;
+        }
+
+        .achv-section-heading h2 {
+            font-size: 25px;
+            margin: 0 0 5px;
+        }
+
+        .achv-section-heading p {
+            color: #716B80;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        /* CERTIFICATE CARDS */
+
+        .achv-certificate-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .achv-certificate {
+            background: white;
+            border: 1px solid #EEE5FF;
+            border-radius: 17px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .achv-certificate:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(78, 22, 143, 0.10);
+        }
+
+        .achv-image-link {
+            display: block;
+            background: #F1EAFF;
+            padding: 12px;
+        }
+
+        .achv-certificate img {
+            width: 100%;
+            height: 190px;
+            object-fit: contain;
+            display: block;
+            transition: 0.3s;
+        }
+
+        .achv-certificate img:hover {
+            transform: scale(1.03);
+        }
+
+        .achv-info {
+            padding: 18px;
+        }
+
+        .achv-info h3 {
+            font-size: 15px;
+            margin: 0 0 15px;
+        }
+
+        .achv-view {
+            display: inline-block;
+            padding: 9px 17px;
+            background: #7828E8;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .achv-view:hover {
+            background: #4E168F;
+        }
+
+        /* FOOTER */
+
+        .achv-footer {
+            margin-top: 70px;
+            padding: 25px;
+            text-align: center;
+            background: #28243A;
+            color: white;
+            border-radius: 15px;
+            font-size: 12px;
+        }
+
+        .achv-footer a {
+            color: #D5BFFF;
+            text-decoration: none;
+        }
+
+        .achv-top-link {
+            display: block;
+            text-align: center;
+            margin-top: 35px;
+            color: #7828E8;
+            font-weight: 600;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .achv-page {
+                padding: 30px 6%;
+            }
+
+            .achv-category-grid,
+            .achv-certificate-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 550px) {
+            .achv-page {
+                padding: 25px 5%;
+            }
+
+            .achv-topbar {
+                margin-bottom: 40px;
+            }
+
+            .achv-logo {
+                font-size: 21px;
+            }
+
+            .achv-back {
+                font-size: 12px;
+                padding: 9px 13px;
+            }
+
+            .achv-summary {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .achv-category-grid,
+            .achv-certificate-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .achv-stat strong {
+                font-size: 24px;
+            }
+
+            .achv-section-heading h2 {
+                font-size: 21px;
+            }
+
+            .achv-certificate img {
+                height: 210px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="achv-page" id="top">
+
+    <!-- TOP NAVIGATION -->
+    <div class="achv-topbar">
+        <a href="index.html" class="achv-logo">Vedha<span>.</span></a>
+        <a href="index.html" class="achv-back">← Back to Portfolio</a>
+    </div>
+
+    <!-- PAGE INTRO -->
+    <header class="achv-header">
+        <p class="achv-label">MY LEARNING JOURNEY</p>
+        <h1>My <span>Achievements</span></h1>
+        <p>
+            A collection of my certifications, technical participation,
+            training experiences and learning milestones.
+        </p>
+    </header>
+
+    <!-- SUMMARY -->
+    <div class="achv-summary">
+        <div class="achv-stat">
+            <strong>14</strong>
+            <span>Certificate Entries</span>
+        </div>
+        <div class="achv-stat">
+            <strong>6</strong>
+            <span>Achievement Categories</span>
+        </div>
+        <div class="achv-stat">
+            <strong>1</strong>
+            <span>Internship</span>
+        </div>
+    </div>
+
+    <!-- CATEGORY CARDS -->
+    <h2 class="achv-subtitle">Explore My Achievements</h2>
+
+    <div class="achv-category-grid">
+
+        <a href="#internship" class="achv-category">
+            <span class="category-icon">💼</span>
+            <h3>Internship</h3>
+            <p>Redback IT Solutions</p>
+            <span>View Certificate →</span>
+        </a>
+
+        <a href="#training" class="achv-category">
+            <span class="category-icon">📊</span>
+            <h3>Training Program</h3>
+            <p>15-Day Data Analytics Training</p>
+            <span>View Certificate →</span>
+        </a>
+
+        <a href="#coding" class="achv-category">
+            <span class="category-icon">💻</span>
+            <h3>Coding Events</h3>
+            <p>Technical Event Participation</p>
+            <span>View Certificate →</span>
+        </a>
+
+        <a href="#presentation" class="achv-category">
+            <span class="category-icon">🎤</span>
+            <h3>Paper Presentation</h3>
+            <p>Venkateshwara College</p>
+            <span>View Certificate →</span>
+        </a>
+
+        <a href="#conferences" class="achv-category">
+            <span class="category-icon">🏛️</span>
+            <h3>Conferences</h3>
+            <p>Four Conference Participations</p>
+            <span>View Certificates →</span>
+        </a>
+
+        <a href="#courses" class="achv-category">
+            <span class="category-icon">📚</span>
+            <h3>SoloLearn Courses</h3>
+            <p>Six Online Course Certificates</p>
+            <span>View Certificates →</span>
+        </a>
+
+    </div>
+
+    <!-- INTERNSHIP -->
+    <section class="achv-section" id="internship">
+        <div class="achv-section-heading">
+            <h2>💼 Internship</h2>
+            <p>Redback IT Solutions</p>
+        </div>
+
+        <div class="achv-certificate-grid">
+            <div class="achv-certificate">
+                <a class="achv-image-link" href="certificates/internship.jpeg" target="_blank" rel="noopener noreferrer">
+                    <img src="certificates/internship.jpeg" alt="Internship Certificate">
+                </a>
+                <div class="achv-info">
+                    <h3>Internship Certificate</h3>
+                    <a class="achv-view" href="certificates/internship.jpeg" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRAINING -->
+    <section class="achv-section" id="training">
+        <div class="achv-section-heading">
+            <h2>📊 Training Program</h2>
+            <p>15-Day Offline Data Analytics Training – College</p>
+        </div>
+
+        <div class="achv-certificate-grid">
+            <div class="achv-certificate">
+                <a class="achv-image-link" href="certificates/Data%20analytics%20course.jpeg" target="_blank" rel="noopener noreferrer">
+                    <img src="certificates/Data%20analytics%20course.jpeg" alt="Data Analytics Training Certificate">
+                </a>
+                <div class="achv-info">
+                    <h3>Data Analytics Training</h3>
+                    <a class="achv-view" href="certificates/Data%20analytics%20course.jpeg" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CODING -->
+    <section class="achv-section" id="coding">
+        <div class="achv-section-heading">
+            <h2>💻 Coding Events</h2>
+            <p>Technical Event Participation</p>
+        </div>
+
+        <div class="achv-certificate-grid">
+            <div class="achv-certificate">
+                <a class="achv-image-link" href="certificates/Event%20participation.jpeg" target="_blank" rel="noopener noreferrer">
+                    <img src="certificates/Event%20participation.jpeg" alt="Coding Event Certificate">
+                </a>
+                <div class="achv-info">
+                    <h3>Coding Event Participation</h3>
+                    <a class="achv-view" href="certificates/Event%20participation.jpeg" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAPER PRESENTATION -->
+    <section class="achv-section" id="presentation">
+        <div class="achv-section-heading">
+            <h2>🎤 Paper Presentation</h2>
+            <p>Venkateshwara College</p>
+        </div>
+
+        <div class="achv-certificate-grid">
+            <div class="achv-certificate">
+                <a class="achv-image-link" href="certificates/Vedha%20R%20Venkateswara%20clg%20presentation.jpg" target="_blank" rel="noopener noreferrer">
+                    <img src="certificates/Vedha%20R%20Venkateswara%20clg%20presentation.jpg" alt="Paper Presentation Certificate">
+                </a>
+                <div class="achv-info">
+                    <h3>Paper Presentation Participation</h3>
+                    <a class="achv-view" href="certificates/Vedha%20R%20Venkateswara%20clg%20presentation.jpg" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONFERENCES -->
+    <section class="achv-section" id="conferences">
+        <div class="achv-section-heading">
+            <h2>🏛️ Conference Participation</h2>
+            <p>Four Conference Certificates</p>
+        </div>
+
+        <div class="achv-certificate-grid">
+
+            <div class="achv-certificate">
+                <a class="achv-image-link" href="certificates/conference%201.jpeg" target="_blank" rel="noopener noreferrer">
+                    <img src="certificates/conference%201.jpeg" alt="Conference Certificate 1">
+                </a>
+                <div class="achv-info">
+                    <h3>Conference Certificate 01</h3>
+                    <a class="achv-view" href="certificates/conference%201.jpeg" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>
+                </div>
+            </div>
+
+            <div class="achv-certificate">
+                <a class="achv-image-link" href="certificates/conference%202.jpeg" target="_blank" rel="noopener noreferrer">
+                    <img src="certificates/conference%202.jpeg" alt="Conference Certificate 2">
+                </a>
+                <div class="achv-info">
+                    <h3>Conference Certificate 02</h3>
+                    <a class="achv-view" href="certificates/conference%202.jpeg" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>
+                </div>
+            </div>
+
+            <div class="achv-certificate">
+                <a class="achv-image-link" href="certificates/conference%203.jpeg" target="_blank" rel="noopener noreferrer">
+                    <img src="certificates/conference%203.jpeg" alt="Conference Certificate 3">
+                </a>
+                <div class="achv-info">
+                    <h3>Conference Certificate 03</h3>
+                    <a class="achv-view" href="certificates/conference%203.jpeg" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>
+                </div>
+            </div>
+
+            <div class="achv-certificate">
+                <a class="achv-image-link" href="certificates/conference%204.jpeg" target="_blank" rel="noopener noreferrer">
+                    <img src="certificates/conference%204.jpeg" alt="Conference Certificate 4">
+                </a>
+                <div class="achv-info">
+                    <h3>Conference Certificate 04</h3>
+                    <a class="achv-view" href="certificates/conference%204.jpeg" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SOLOLEARN -->
+    <section class="achv-section" id="courses">
+        <div class="achv-section-heading">
+            <h2>📚 SoloLearn Course Certifications</h2>
+            <p>Online Technical Courses</p>
+        </div>
+
+        <div class="achv-certificate-grid">
+
+            <div class="achv-certificate">
+                <a class="achv-image-link" href="certificates/Python%20course%20SL.jpeg" target="_blank" rel="noopener noreferrer">
+                    <img src="certificates/Python%20course%20SL.jpeg" alt="Python Certificate">
+                </a>
+                <div class="achv-info">
+                    <h3>Python</h3>
+                    <a class="achv-view" href="certificates/Python%20course%20SL.jpeg" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>
+                </div>
+            </div>
+
+            <div class="achv-certificate">
+                <a class="achv-image-link" href="certificates/C%20course%20SL.jpeg" target="_blank" rel="noopener noreferrer">
+                    <img src="certificates/C%20course%20SL.jpeg" alt="C Programming Certificate">
+                </a>
+                <div class="achv-info">
+                    <h3>C Programming</h3>
+                    <a class="achv-view" href="certificates/C%20course%20SL.jpeg" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>
+                </div>
+            </div>
+
+            <div class="achv-certificate">
+                <a class="achv-image-link" href="certificates/Java%20intermediate%20course%20SL.jpeg" target="_blank" rel="noopener noreferrer">
+                    <img src="certificates/Java%20intermediate%20course%20SL.jpeg" alt="Java Intermediate Certificate">
+                </a>
+                <div class="achv-info">
+                    <h3>Java Intermediate</h3>
+                    <a class="achv-view" href="certificates/Java%20intermediate%20course%20SL.jpeg" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>
+                </div>
+            </div>
+
+            <div class="achv-certificate">
+                <a class="achv-image-link" href="certificates/C%2B%2B%20course%20SL.jpeg" target="_blank" rel="noopener noreferrer">
+                    <img src="certificates/C%2B%2B%20course%20SL.jpeg" alt="C++ Certificate">
+                </a>
+                <div class="achv-info">
+                    <h3>C++</h3>
+                    <a class="achv-view" href="certificates/C%2B%2B%20course%20SL.jpeg" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>
+                </div>
+            </div>
+
+            <div class="achv-certificate">
+                <a class="achv-image-link" href="certificates/HTML%20course%20SL.jpeg" target="_blank" rel="noopener noreferrer">
+                    <img src="certificates/HTML%20course%20SL.jpeg" alt="HTML Certificate">
+                </a>
+                <div class="achv-info">
+                    <h3>HTML</h3>
+                    <a class="achv-view" href="certificates/HTML%20course%20SL.jpeg" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>
+                </div>
+            </div>
+
+            <div class="achv-certificate">
+                <a class="achv-image-link" href="certificates/Java%20course%20SL.jpeg" target="_blank" rel="noopener noreferrer">
+                    <img src="certificates/Java%20course%20SL.jpeg" alt="Java Certificate">
+                </a>
+                <div class="achv-info">
+                    <h3>Java</h3>
+                    <a class="achv-view" href="certificates/Java%20course%20SL.jpeg" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- BACK TO TOP -->
+    <a href="#top" class="achv-top-link">Back to Top ↑</a>
+
+    <!-- FOOTER -->
+    <footer class="achv-footer">
+        <p>© 2026 Vedha. All Rights Reserved.</p>
+        <a href="index.html">Return to Portfolio</a>
+    </footer>
+
+</div>
+
+</body>
+</html>
